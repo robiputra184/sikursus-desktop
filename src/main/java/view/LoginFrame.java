@@ -44,6 +44,7 @@ public class LoginFrame extends javax.swing.JFrame {
         lblTitle = new javax.swing.JLabel();
         lblTitle1 = new javax.swing.JLabel();
         pwdPassword = new javax.swing.JPasswordField();
+        chkTampil = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Login - SIKURSUS Desktop");
@@ -88,6 +89,9 @@ public class LoginFrame extends javax.swing.JFrame {
         lblTitle1.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         lblTitle1.setText("SIKURSUS Desktop");
 
+        chkTampil.setText("Tampilkan password");
+        chkTampil.addActionListener(this::chkTampilActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -106,7 +110,8 @@ public class LoginFrame extends javax.swing.JFrame {
                                 .addGap(26, 26, 26)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(txtUsername, javax.swing.GroupLayout.DEFAULT_SIZE, 361, Short.MAX_VALUE)
-                                    .addComponent(pwdPassword)))
+                                    .addComponent(pwdPassword)
+                                    .addComponent(chkTampil)))
                             .addComponent(lblTitle1)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(118, 118, 118)
@@ -131,6 +136,8 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(chkTampil)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -186,6 +193,13 @@ public class LoginFrame extends javax.swing.JFrame {
     }
     }//GEN-LAST:event_btnLoginActionPerformed
 
+    private void chkTampilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkTampilActionPerformed
+        // Centang = password tampil sebagai teks; tidak dicentang = disamarkan lagi
+        pwdPassword.setEchoChar(chkTampil.isSelected()
+                ? (char) 0
+                : new javax.swing.JPasswordField().getEchoChar());
+    }//GEN-LAST:event_chkTampilActionPerformed
+
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
         System.exit(0);        
     }//GEN-LAST:event_btnKeluarActionPerformed
@@ -218,6 +232,7 @@ public class LoginFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnKeluar;
     private javax.swing.JButton btnLogin;
+    private javax.swing.JCheckBox chkTampil;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

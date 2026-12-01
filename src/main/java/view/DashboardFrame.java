@@ -43,6 +43,16 @@ public class DashboardFrame extends javax.swing.JFrame {
     menuTransaksi.setEnabled(true);
     menuLaporan.setEnabled(true);
 }
+    // UAS I: menu "Akun > Profil Saya" (ditambahkan di luar kode generated NetBeans)
+    private void tambahMenuProfil() {
+        javax.swing.JMenu menuAkun = new javax.swing.JMenu("Akun");
+        javax.swing.JMenuItem miProfil = new javax.swing.JMenuItem("Profil Saya");
+        miProfil.addActionListener(e -> ProfilFrame.tampilkan());
+        menuAkun.add(miProfil);
+        // disisipkan sebelum menu "Keluar"
+        jMenuBar1.add(menuAkun, jMenuBar1.getMenuCount() - 1);
+    }
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DashboardFrame.class.getName());
 
     /**
@@ -56,6 +66,7 @@ public class DashboardFrame extends javax.swing.JFrame {
          miKursus.setIcon(loadIcon("/icons/kursus.png"));
          miKelas.setIcon(loadIcon("/icons/kelas.png"));
         applySession();
+        tambahMenuProfil();
     }
     
     /**
