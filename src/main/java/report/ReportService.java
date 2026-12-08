@@ -105,4 +105,48 @@ public class ReportService {
         JOptionPane.showMessageDialog(null, "Gagal mencetak laporan: " + ex.getMessage());
     }
 }
+
+    /**
+     * UAS II - Cetak kuitansi SATU pembayaran saja, berdasarkan id_pembayaran
+     * yang dipilih user di JTable halaman Pembayaran.
+     */
+    public static void cetakKuitansiPembayaran(int idPembayaran) {
+        try (Connection conn = Database.getConnection();
+             InputStream reportStream = ReportService.class
+                .getResourceAsStream("/report/kuitansi_pembayaran.jasper")) {
+
+            if (reportStream == null) {
+                JOptionPane.showMessageDialog(null,
+                    "File kuitansi_pembayaran.jasper tidak ditemukan.\n"
+                    + "Compile dulu kuitansi_pembayaran.jrxml di Jaspersoft Studio,\n"
+                    + "lalu simpan hasilnya di src/main/resources/report/.");
+                return;
+            }
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("P_ID_PEMBAYARAN", idPembayaran);
+            // Supaya format tanggal & nominal tampil dalam Bahasa Indonesia
+            // (contoh: "08 Desember 2026" dan "Rp500.000").
+            params.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE,
+                    new java.util.Locale("id", "ID"));
+
+            JasperPrint print = JasperFillManager.fillReport(
+                reportStream, params, conn
+            );
+
+            if (print.getPages().isEmpty()) {
+                JOptionPane.showMessageDialog(null,
+                    "Data pembayaran dengan ID " + idPembayaran
+                    + " tidak ditemukan.");
+                return;
+            }
+
+            JasperViewer.viewReport(print, false);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,
+                "Gagal mencetak kuitansi: " + ex.getMessage());
+        }
+    }
 }
