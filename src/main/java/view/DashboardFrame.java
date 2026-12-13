@@ -53,6 +53,16 @@ public class DashboardFrame extends javax.swing.JFrame {
         jMenuBar1.add(menuAkun, jMenuBar1.getMenuCount() - 1);
     }
 
+       // UAS III: menu "Kehadiran" tersendiri di menu bar
+    private void tambahMenuKehadiran() {
+        javax.swing.JMenu menuKehadiran = new javax.swing.JMenu("Kehadiran");
+        javax.swing.JMenuItem miKehadiran = new javax.swing.JMenuItem("Kelola Kehadiran");
+        miKehadiran.addActionListener(e -> KehadiranFrame.tampilkan());
+        menuKehadiran.add(miKehadiran);
+        // diletakkan tepat setelah menu "Transaksi"
+        jMenuBar1.add(menuKehadiran, jMenuBar1.getComponentIndex(menuTransaksi) + 1);
+    }
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DashboardFrame.class.getName());
 
     /**
@@ -67,6 +77,7 @@ public class DashboardFrame extends javax.swing.JFrame {
          miKelas.setIcon(loadIcon("/icons/kelas.png"));
         applySession();
         tambahMenuProfil();
+        tambahMenuKehadiran();
     }
     
     /**
