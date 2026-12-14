@@ -63,6 +63,54 @@ public class DashboardFrame extends javax.swing.JFrame {
         jMenuBar1.add(menuKehadiran, jMenuBar1.getComponentIndex(menuTransaksi) + 1);
     }
     
+    // Menyambungkan menu dashboard ke fitur (kode generated tidak diubah)
+    private void lengkapiFitur() {
+        pasangAksi(miInstruktur, () -> WindowManager.open(
+                TabelCrudFrame.InstrukturData.class, TabelCrudFrame.InstrukturData::new));
+        pasangAksi(miKursus, () -> WindowManager.open(
+                TabelCrudFrame.KursusData.class, TabelCrudFrame.KursusData::new));
+        pasangAksi(miKelas, () -> WindowManager.open(
+                TabelCrudFrame.KelasData.class, TabelCrudFrame.KelasData::new));
+        pasangAksi(miPendaftaran, () -> WindowManager.open(
+                TabelCrudFrame.PendaftaranData.class, TabelCrudFrame.PendaftaranData::new));
+        pasangAksi(miPembayaran, () -> WindowManager.open(
+                TabelCrudFrame.PembayaranData.class, TabelCrudFrame.PembayaranData::new));
+        pasangAksi(miLaporanPeserta, ReportService::tampilkanLaporanPeserta);
+        pasangAksi(miLaporanPendaftaran, () -> WindowManager.open(
+                PendaftaranFrame.class, PendaftaranFrame::new));
+        pasangAksi(miLaporanPembayaran, () -> WindowManager.open(
+                LaporanPembayaranFrame.class, LaporanPembayaranFrame::new));
+        pasangAksi(miRefresh, () -> {
+            applySession();
+            tampilkanRingkasan();
+        });
+        tampilkanRingkasan();
+    }
+
+    // Mengganti aksi lama (pesan sementara / kosong) dengan aksi yang berfungsi
+    private void pasangAksi(javax.swing.JMenuItem menu, Runnable aksi) {
+        for (java.awt.event.ActionListener lama : menu.getActionListeners()) {
+            menu.removeActionListener(lama);
+        }
+        menu.addActionListener(e -> aksi.run());
+    }
+
+    private void tampilkanRingkasan() {
+        String sql = "SELECT (SELECT COUNT(*) FROM peserta), (SELECT COUNT(*) FROM instruktur), "
+                + "(SELECT COUNT(*) FROM kursus), (SELECT COUNT(*) FROM kelas), "
+                + "(SELECT COUNT(*) FROM pendaftaran)";
+        try (java.sql.Connection c = config.Database.getConnection();
+             java.sql.Statement s = c.createStatement();
+             java.sql.ResultSet r = s.executeQuery(sql)) {
+            r.next();
+            jLabel2.setText("<html>Peserta: " + r.getInt(1) + " | Instruktur: " + r.getInt(2)
+                    + " | Kursus: " + r.getInt(3) + "<br>Kelas: " + r.getInt(4)
+                    + " | Pendaftaran: " + r.getInt(5) + "</html>");
+        } catch (java.sql.SQLException ex) {
+            jLabel2.setText("Ringkasan tidak tersedia (cek koneksi database)");
+        }
+    }
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DashboardFrame.class.getName());
 
     /**
@@ -78,6 +126,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         applySession();
         tambahMenuProfil();
         tambahMenuKehadiran();
+        lengkapiFitur();
     }
     
     /**
